@@ -1,0 +1,31 @@
+N = 1000; 
+m = 3; 
+x = [];    
+for i = 1:N
+    x1 = 2 + randn(1, 1000);  %以 2 為平均值
+    x = [x; x1];             % 將樣本附加到 x 中
+end
+
+x_filtered = zeros(N, N - m + 1);
+
+for i = 1:N
+    for j = 1:(N - m + 1)
+        % 計算移動平均
+        x_filtered(i, j) = mean(x(i, j:j+m-1));  % 計算窗口內的平均值
+    end
+end
+% 選取第1個樣本進行繪圖
+sample_idx = 1;
+
+figure;
+subplot(2, 1, 1);
+plot(x(sample_idx, :), '-b');  % 原始信號 (藍色線條)
+title('原始信號');
+xlabel('點數');
+ylabel('幅度');
+
+subplot(2, 1, 2);
+plot(x_filtered(sample_idx, :), '-r');  % 移動平均後的信號 (紅色線條)
+title(['移動平均後的信號 (M = ', num2str(m), ')']);
+xlabel('點數');
+ylabel('幅度');
